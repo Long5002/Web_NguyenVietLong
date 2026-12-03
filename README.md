@@ -140,7 +140,7 @@ server {
 * **Quản trị cơ sở dữ liệu phpMyAdmin:**
 <img width="1366" height="768" alt="phpMyAdmin" src="https://github.com/user-attachments/assets/c73d0918-d959-41f2-b1d9-4d866ffe0f6e" />
 
-### 4. Tổng kết và bài học kinh nghiệm (Bài tập 1)
+### 4. Tổng kết và bài học kinh nghiệm
 * **Lỗi kỹ thuật gặp phải:**
   1. *Lỗi xung đột cổng (Port Conflict):* Cổng mặc định `80` và `1880` trên máy chủ đã bị các tiến trình cũ hoặc dịch vụ hệ thống chiếm dụng, khiến container Nginx và Node-RED không thể ánh xạ cổng ra máy host.
   2. *Lỗi kết nối Cloudflare Tunnel:* Cấu hình URL dịch vụ trên Cloudflare trỏ về `localhost:8088` thay vì tên container `nginx:80` khiến Tunnel báo lỗi `502 Bad Gateway`.
@@ -171,7 +171,7 @@ Cấu hình khối `location /api/` trong Nginx để chuyển tiếp request t�
 **Kết quả hiển thị trên Website 2**
 <img width="1366" height="768" alt="web2(connected_node_red)" src="https://github.com/user-attachments/assets/9fc61c7b-bc12-4669-a44a-06551f4d75d0" />
 
-### 3. Tổng kết và bài học kinh nghiệm (Bài tập 2)
+### 3. Tổng kết và bài học kinh nghiệm
 * **Lỗi kỹ thuật gặp phải:**
   1. *Lỗi Mixed Content & CORS:* Khi gọi trực tiếp địa chỉ `http://localhost:1888/api/tacke` từ trang web chạy giao thức `https://`, trình duyệt chặn yêu cầu vì vi phạm chính sách bảo mật HTTPS và khác nguồn (Cross-Origin).
   2. *Lỗi mất đường dẫn `/api/` khi proxy:* Cấu hình `proxy_pass http://nodered:1880;` thiếu dấu gạch chéo ở cuối dẫn đến việc chuyển tiếp sai URL.
