@@ -1,0 +1,74 @@
+version: '3.8'
+
+services:
+  nginx:
+    image: nginx:alpine
+    container_name: nginx_NguyenVietLong
+    restart: unless-stopped
+    ports:
+      - "8088:80"
+    volumes:
+      - ./nginx/conf.d:/etc/nginx/conf.d
+      - ./web1:/usr/share/nginx/html/web1
+      - ./web2:/usr/share/nginx/html/web2
+    depends_on:
+      - nodered
+    networks:
+      - btl_network
+
+  nodered:
+    image: nodered/node-red:latest
+    container_name: nodered_NguyenVietLong
+    restart: unless-stopped
+    ports:
+      - "1888:1880"
+    volumes:
+      - nodered_data:/data
+    networks:
+      - btl_network
+
+  mariadb:
+    image: mariadb:10.11
+    container_name: mariadb_NguyenVietLong
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword123
+      MYSQL_DATABASE: btl_web_db
+      MYSQL_USER: sinhvien
+      MYSQL_PASSWORD: userpassword123
+    volumes:
+      - mariadb_data:/var/lib/mysql
+    networks:
+      - btl_network
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin_NguyenVietLong
+    restart: unless-stopped
+    environment:
+      PMA_HOST: mariadb
+      PMA_PORT: 3306
+    ports:
+      - "8081:80"
+    depends_on:
+      - mariadb
+    networks:
+      - btl_network
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: cloudflared_NguyenVietLong
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run --token eyJhIjoiNTU5MzQ5MmE5MTUwYWNkYTU5Y2M1YTE5NzlhMGUxYWMiLCJ0IjoiZGIzNzJlMWUtZmZmMC00NmUxLTlhZWQtZTM1N2Y5YzI4NGU0IiwicyI6Ik1qUTJPVGM1T0dNdE9UTTVOUzAwTm1OaUxXRmlZV0l0TVRjMk9XVTBOVGxoWVdFMSJ9
+    depends_on:
+      - nginx
+    networks:
+      - btl_network
+
+volumes:
+  nodered_data:
+  mariadb_data:
+
+networks:
+  btl_network:
+    driver: bridge
